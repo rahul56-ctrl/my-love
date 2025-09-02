@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Love</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, lavender, thistle);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: "Cursive", sans-serif;
+      color: #4b006e;
+      overflow: hidden;
+    }
+    .hidden { display: none; }
+    .icon {
+      font-size: 3rem;
+      cursor: pointer;
+      margin: 20px;
+      transition: transform 0.3s;
+    }
+    .icon:hover { transform: scale(1.2); }
+    #headline {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #d8b4fe; }
+      to { text-shadow: 0 0 20px #b5179e, 0 0 40px #7b2cbf; }
+    }
+    .compliment {
+      font-size: 1.5rem;
+      text-align: center;
+      margin: 10px;
+      opacity: 0;
+      transition: opacity 2s;
+    }
+    .compliment.show { opacity: 1; }
+    #finalPara {
+      font-size: 1.3rem;
+      max-width: 700px;
+      text-align: center;
+      line-height: 1.8;
+      margin-top: 30px;
+      opacity: 0;
+      transition: opacity 3s;
+      font-family: "Georgia", serif;
+      font-style: italic;
+    }
+    .float {
+      position: absolute;
+      bottom: -50px;
+      font-size: 2rem;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Cake Icon -->
+  <div id="step1">
+    <div class="icon" id="cake">🎂</div>
+  </div>
+
+  <!-- Step 2: Headline -->
+  <div id="headline" class="hidden">
+    🎂 Happy Birthday, Love! 💜
+  </div>
+
+  <!-- Step 3: Balloons & Compliment 1 -->
+  <div id="step2" class="hidden">
+    <div class="icon" id="balloon">🎈</div>
+    <div class="compliment" id="compliment1">
+      “You say you don’t like sweets much… but how can you be the sweetest of them all?”
+    </div>
+  </div>
+
+  <!-- Step 4: Letter Icon & Compliment 2 -->
+  <div id="step3" class="hidden">
+    <div class="icon" id="letter">💌</div>
+    <div class="compliment" id="compliment2">
+      “Even in my dreams, your eyes awaken me, leaving me spellbound.”
+    </div>
+  </div>
+
+  <!-- Step 5: Star Icon & Compliment 3 -->
+  <div id="step4" class="hidden">
+    <div class="icon" id="star">🌟</div>
+    <div class="compliment" id="compliment3">
+      “If you were a vegetable, you’d be a cutecumber.”
+    </div>
+  </div>
+
+  <!-- Step 6: Heart Icon & Final Paragraph -->
+  <div id="step5" class="hidden">
+    <div class="icon" id="heart">❤</div>
+    <div id="finalPara">
+      “They say the world is full of wonders, but I saw the entire world the moment I looked into your eyes, Love.  
+      You are the moon everyone adores from afar, while I remain the star that stays near.  
+      Your presence heals me, your absence breaks me. Even in dreams, your eyes awaken me in wonder.  
+      You say you don’t like sweets, yet you are the sweetest of them all.  
+      To me, you are ink to pen, water to fish, the cure and the addiction to my heart.  
+      On your special day, I just want you to know — Love, you are my world, my poetry, my forever.”
+    </div>
+  </div>
+
+  <script>
+    const cake = document.getElementById('cake');
+    const headline = document.getElementById('headline');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const step4 = document.getElementById('step4');
+    const step5 = document.getElementById('step5');
+    const balloon = document.getElementById('balloon');
+    const letter = document.getElementById('letter');
+    const star = document.getElementById('star');
+    const heart = document.getElementById('heart');
+
+    cake.addEventListener('click', () => {
+      cake.style.display = 'none';
+      headline.classList.remove('hidden');
+      step2.classList.remove('hidden');
+    });
+
+    balloon.addEventListener('click', () => {
+      document.getElementById('compliment1').classList.add('show');
+      setInterval(() => {
+        let el = document.createElement('div');
+        el.classList.add('float');
+        el.innerHTML = Math.random() > 0.5 ? "💜" : "🧁";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6000);
+      }, 600);
+      step3.classList.remove('hidden');
+    });
+
+    letter.addEventListener('click', () => {
+      document.getElementById('compliment2').classList.add('show');
+      step4.classList.remove('hidden');
+    });
+
+    star.addEventListener('click', () => {
+      document.getElementById('compliment3').classList.add('show');
+      step5.classList.remove('hidden');
+    });
+
+    heart.addEventListener('click', () => {
+      document.getElementById('finalPara').style.opacity = 1;
+    });
+  </script>
+
+</body>
+</html>
